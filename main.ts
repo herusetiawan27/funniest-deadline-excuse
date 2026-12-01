@@ -10,6 +10,11 @@
 // "My dog ate my homework" is the excuse everyone has heard a hundred
 // times; a cloud that disowns you is the same shape, said for the first
 // time. 67 characters, one line, no setup to decode.
+//
+// Before writing anything, the program self-checks the line against
+// the bounty's shape rules (one line, at most 120 characters, clean
+// whitespace, full-stopped, no stray control characters), so a
+// malformed entry fails loudly here instead of silently at the gate.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -36,6 +41,9 @@ function check(line: string): void {
   }
   if (line.includes("  ")) {
     throw new Error("excuse contains a double space");
+  }
+  if (line.includes("\t")) {
+    throw new Error("excuse contains a tab character");
   }
   // It has to read like something a person actually says, not a written gag.
   if (!line.endsWith(".")) {
